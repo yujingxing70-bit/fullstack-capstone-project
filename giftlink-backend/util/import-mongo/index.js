@@ -1,0 +1,43 @@
+require('dotenv').config();
+const MongoClient = require('mongodb').MongoClient;
+const fs = require('fs');
+
+let url = `${process.env.MONGO_URL || 'mongodb://127.0.0.1:27017'}`;
+let filename = `${__dirname}/gifts.json`;
+const dbName = 'giftdb';
+const collectionName = 'gifts';
+
+const data = JSON.parse(fs.readFileSync(filename, 'utf8')).docs;
+
+async function loadData() {
+    const client = new MongoClient(url);
+
+    try {
+        await client.connect();
+        console.log("Connected correctly to server");
+
+        const db = client.db(dbName);
+        const collection = db.collection(collectionName);
+        let cursor = await collection.find({});
+        let documents = await cursor.toArray();
+
+        if (documents.length === 0) {
+            const insertResult = await collection.insertMany(data);
+            console.log('Inserted documents:', insertResult.insertedCount);
+        } else {
+            console.log("Gifts already exists in DB");
+        }
+    } catch (err) {
+        console.error(err);
+    } finally {
+        await client.close();
+    }
+}
+
+if (require.main === module) {
+    loadData();
+}
+
+module.exports = {
+    loadData,
+};

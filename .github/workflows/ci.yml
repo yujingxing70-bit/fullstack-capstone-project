@@ -1,0 +1,39 @@
+name: GiftLink CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install and lint sentiment service
+        working-directory: ./sentiment
+        run: |
+          npm install
+          npm run lint --if-present
+
+      - name: Install and test giftlink-backend
+        working-directory: ./giftlink-backend
+        run: |
+          npm install
+          npm run lint --if-present
+          npm test --if-present
+
+      - name: Install and build giftlink-frontend
+        working-directory: ./giftlink-frontend
+        run: |
+          npm install
+          npm run build

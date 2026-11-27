@@ -1,0 +1,20 @@
+{
+  "name": "sentiment",
+  "version": "1.0.0",
+  "description": "Sentiment analysis microservice for GiftLink",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-pino-logger": "^7.0.0",
+    "natural": "^6.10.4",
+    "pino": "^8.17.2"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0"
+  }
+}
